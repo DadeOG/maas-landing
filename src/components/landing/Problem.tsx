@@ -2,15 +2,15 @@ export function Problem() {
   const items: ReadonlyArray<{ title: string; body: string }> = [
     {
       title: "Blank slate in every chat",
-      body: "Open a new chat and your AI knows none of your context. Every session starts from zero.",
+      body: "Open ChatGPT, Claude, or Cursor and none of them know who you are. Session one or session one hundred, it's the same cold start.",
     },
     {
-      title: "Context repetition drains time",
-      body: "A few minutes per chat turns into hours across your week.",
+      title: "You're the context engine",
+      body: "Every preamble you type is unpaid work. Fifteen minutes here, twenty there. Across a year, it's weeks.",
     },
     {
-      title: "The root cause is memory",
-      body: "The fix here is memory.",
+      title: "Your voice drifts",
+      body: "Without a source of truth, your AI guesses at your tone. Output slowly turns into something you have to rewrite by hand.",
     },
   ];
 
@@ -34,8 +34,7 @@ export function Problem() {
           <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
             Every new chat is a blank slate. You rewrite the same context,
             correct the same tone, relist the same tools. The work piles up
-            quietly and costs you real hours every month. The fix here is
-            memory.
+            quietly and costs you real hours every month.
           </p>
         </div>
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">

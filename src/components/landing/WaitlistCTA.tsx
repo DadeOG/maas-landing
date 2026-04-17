@@ -91,11 +91,11 @@ export function WaitlistCTA() {
           id="waitlist-heading"
           className="font-heading text-2xl leading-tight font-semibold tracking-tight sm:text-3xl md:text-4xl"
         >
-          Get early access.
+          Founding cohort opens in May.
         </h2>
         <p className="max-w-xl text-sm text-muted-foreground sm:text-base">
-          Beta opens in May. Limited seats, discounted pricing for the first
-          cohort, direct line to the founder during onboarding.
+          Limited seats. 20% off every tier for life. A direct line to the
+          founder during onboarding.
         </p>
         <form
           onSubmit={handleSubmit}

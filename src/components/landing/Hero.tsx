@@ -15,19 +15,19 @@ export function Hero() {
           id="hero-heading"
           className="font-heading text-3xl leading-tight font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl lg:text-6xl"
         >
-          Your AI should remember you.
+          Your AI should already know you.
         </h1>
         <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
-          We set up a private memory repo your AI tools read every time you open
-          a chat. Context, tone, and project state carry forward. Switch models,
-          switch apps, the memory comes with you.
+          Stop explaining your brand, your voice, and your business to a blank
+          slate every time you open a chat. MaaS gives your AI a memory you own,
+          so it shows up ready to work.
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button size="lg">
             <a href="#waitlist">Join the waitlist</a>
           </Button>
           <Button size="lg" variant="outline">
-            <a href="#how-it-works">See how it works</a>
+            <a href="#pricing">Get the DIY Kit ($97)</a>
           </Button>
         </div>
       </div>

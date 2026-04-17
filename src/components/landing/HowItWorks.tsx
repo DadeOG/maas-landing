@@ -1,20 +1,20 @@
 export function HowItWorks() {
   const steps: ReadonlyArray<{ title: string; body: string }> = [
     {
-      title: "Discovery",
-      body: "A 30-minute call to map what your AI needs to know. Business, voice, tools, current projects.",
+      title: "Discovery call",
+      body: "A 30-minute conversation. We map what your AI needs to know about you: your business, your voice, your tools, what you're working on.",
     },
     {
       title: "Build",
-      body: "We create your private memory repo and populate it from the discovery call plus any docs you hand us.",
+      body: "We turn the call into your memory. Context files, brand voice, tool stack, active projects. Ready inside 48 hours.",
     },
     {
       title: "Connect",
-      body: "We help you wire it to the tools you already use. If your AI reads text, it reads your memory.",
+      body: "We wire it into the tools you already use. If your AI can read text, it can read your memory. No migrations. No IT ticket.",
     },
     {
-      title: "Maintain",
-      body: "A session-closer script captures new decisions at the end of each work session. We review and refresh on your tier cadence.",
+      title: "Keep it fresh",
+      body: "Every session feeds new decisions back into the memory. We refresh on your cadence. You review what changed.",
     },
   ];
 
@@ -36,8 +36,8 @@ export function HowItWorks() {
             Four steps. Then you stop repeating yourself.
           </h2>
           <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-            From discovery to maintenance, we set up the memory system so your
-            tools stop resetting context every session.
+            A quick call, a focused build, a handoff to your tools, and a steady
+            drumbeat of upkeep so it never gets stale.
           </p>
         </div>
         <ol className="grid grid-cols-1 gap-6 md:grid-cols-2">

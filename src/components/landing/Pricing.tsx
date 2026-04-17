@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -16,6 +17,7 @@ type Tier = {
   features: ReadonlyArray<string>;
   ctaLabel: string;
   highlighted?: boolean;
+  mostPopular?: boolean;
 };
 
 // TODO: During beta, consider swapping visible prices for a "Join waitlist" gated display. Revisit when beta opens.
@@ -24,7 +26,8 @@ const tiers: ReadonlyArray<Tier> = [
     name: "Foundation",
     price: "$199",
     cadence: "/month",
-    description: "Solo operators getting started with AI memory",
+    description:
+      "For the solo operator who just wants their AI to stop starting from zero.",
     features: [
       "Private memory repo",
       "Discovery call",
@@ -38,7 +41,8 @@ const tiers: ReadonlyArray<Tier> = [
     name: "Active Memory",
     price: "$399",
     cadence: "/month",
-    description: "Working pros running 2 to 5 concurrent projects",
+    description:
+      "For working pros juggling a handful of live projects across multiple tools.",
     features: [
       "Everything in Foundation",
       "Weekly refresh",
@@ -47,12 +51,14 @@ const tiers: ReadonlyArray<Tier> = [
     ],
     ctaLabel: "Join the waitlist",
     highlighted: true,
+    mostPopular: true,
   },
   {
     name: "Full Intelligence",
     price: "$799",
     cadence: "/month",
-    description: "Small teams and studios with complex context",
+    description:
+      "For small teams and studios with layered context and real complexity.",
     features: [
       "Everything in Active Memory",
       "Continuous refresh",
@@ -79,12 +85,16 @@ export function Pricing() {
             id="pricing-heading"
             className="font-heading text-2xl leading-tight font-semibold tracking-tight sm:text-3xl md:text-4xl"
           >
-            Three tiers. One DIY option.
+            Pick the tier that fits. Grow into the next one.
           </h2>
           <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-            Built for solo operators and small businesses that want the system
-            without building it.
+            Month to month. No contracts. Founding cohort locks in 20% off every
+            tier for life.
           </p>
+        </div>
+        <div className="rounded-lg bg-primary/10 px-4 py-3 text-sm text-primary">
+          <strong>Founding cohort pricing:</strong> 20% off every tier, every
+          month, for as long as you stay. First 10 seats only.
         </div>
         <div
           role="list"
@@ -101,7 +111,10 @@ export function Pricing() {
               }
             >
               <CardHeader>
-                <CardTitle>{tier.name}</CardTitle>
+                <div className="flex items-center justify-between gap-2">
+                  <CardTitle>{tier.name}</CardTitle>
+                  {tier.mostPopular ? <Badge>Most popular</Badge> : null}
+                </div>
                 <CardDescription>{tier.description}</CardDescription>
                 <div className="mt-2 flex items-baseline gap-1">
                   <span className="font-heading text-3xl font-semibold text-foreground">
@@ -143,7 +156,7 @@ export function Pricing() {
           <CardHeader>
             <CardTitle>DIY Kit</CardTitle>
             <CardDescription>
-              Technical operators who want the template and run it themselves
+              For the technically-inclined who&apos;d rather run it themselves.
             </CardDescription>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">

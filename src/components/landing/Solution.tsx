@@ -1,6 +1,5 @@
 import {
   Card,
-  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -9,20 +8,20 @@ import {
 export function Solution() {
   const features: ReadonlyArray<{ title: string; body: string }> = [
     {
-      title: "Private repo, yours forever",
-      body: "Your memory lives in a private GitHub repo under your account. Cancel anytime and keep the whole thing.",
+      title: "Yours, forever.",
+      body: "Your memory lives in a private space under your account. Cancel anytime and you walk out with all of it.",
     },
     {
-      title: "Portable across every AI",
-      body: "Plain markdown any model can read. Works with Claude, ChatGPT, Cursor, Perplexity, whatever comes next.",
+      title: "Works with any AI tool.",
+      body: "Built in plain text any model can read. Claude, ChatGPT, Cursor, Perplexity, and whatever comes next.",
     },
     {
-      title: "Updated without you lifting a finger",
-      body: "We maintain the repo on a regular cadence. Session logs capture decisions. You review, we write.",
+      title: "Maintained for you.",
+      body: "We review and refresh on your tier's cadence. You make the decisions. We write them down.",
     },
     {
-      title: "No context preambles, ever",
-      body: "Your AI already knows your business, your voice, your stack. Stop explaining yourself in every chat.",
+      title: "No more preambles.",
+      body: "Your AI already knows your business, your voice, and your stack. Stop introducing yourself to a tool you use every day.",
     },
   ];
 
@@ -41,12 +40,12 @@ export function Solution() {
             id="solution-heading"
             className="font-heading text-2xl leading-tight font-semibold tracking-tight sm:text-3xl md:text-4xl"
           >
-            A memory layer your AI actually uses.
+            A memory your AI actually uses.
           </h2>
           <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-            You hand us your context once. We build a private repo of markdown
-            files that any AI agent can read. Your tools pick it up
-            automatically. No plugins, no vendor lock-in, no API tax.
+            Hand us your context once. We build you a private memory that every
+            AI tool reads automatically. No plugins to install, no platforms to
+            marry, no new skill required on your end.
           </p>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -56,9 +55,6 @@ export function Solution() {
                 <CardTitle>{feature.title}</CardTitle>
                 <CardDescription>{feature.body}</CardDescription>
               </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
-                Plain markdown your tools will still read next year.
-              </CardContent>
             </Card>
           ))}
         </div>
