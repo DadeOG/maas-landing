@@ -1,5 +1,32 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Setup
+
+### Environment variables
+
+Copy `.env.example` to `.env.local` and fill in the values from your Supabase project (Project Settings → API):
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | yes | Supabase project URL, e.g. `https://xxxx.supabase.co`. |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | Supabase anon / publishable key. Safe to expose in the browser. |
+
+Both keys are read by `src/lib/supabase.ts` to build the browser and server clients used by the waitlist flow.
+
+### Database
+
+Apply the migration in `supabase/migrations/` to provision the `waitlist` table and its RLS policy before the form can accept submissions:
+
+```bash
+# via Supabase CLI
+supabase db push
+# or paste supabase/migrations/0001_waitlist.sql into the SQL editor
+```
+
 ## Getting Started
 
 First, run the development server:

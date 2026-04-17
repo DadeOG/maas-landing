@@ -1,7 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
+import { Loader2Icon } from "lucide-react";
+import { toast } from "sonner";
 
+import { joinWaitlist } from "@/app/actions/waitlist";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,12 +15,16 @@ type SubmissionState =
   | { status: "success"; message: string }
   | { status: "error"; message: string };
 
+const DEFAULT_HINT = "No spam. Launch updates only.";
+
 export function WaitlistCTA() {
   const [email, setEmail] = useState<string>("");
   const [state, setState] = useState<SubmissionState>({ status: "idle" });
+  const [isPending, startTransition] = useTransition();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
     const trimmed = email.trim();
     if (trimmed.length === 0) {
       setState({
@@ -26,20 +33,49 @@ export function WaitlistCTA() {
       });
       return;
     }
+
     setState({ status: "submitting" });
-    window.setTimeout(() => {
-      setState({
-        status: "success",
-        message: "You are on the waitlist.",
-      });
-      setEmail("");
-    }, 400);
+
+    startTransition(async () => {
+      const result = await joinWaitlist(trimmed);
+
+      switch (result.status) {
+        case "success": {
+          const message = "You are on the waitlist.";
+          setState({ status: "success", message });
+          toast.success(message);
+          setEmail("");
+          return;
+        }
+        case "invalid_email": {
+          const message = "That email does not look right.";
+          setState({ status: "error", message });
+          toast.error(message);
+          return;
+        }
+        case "duplicate": {
+          const message = "You are already on the list.";
+          setState({ status: "success", message });
+          toast.info(message);
+          setEmail("");
+          return;
+        }
+        case "network_error": {
+          const message = "Network error. Please try again.";
+          setState({ status: "error", message });
+          toast.error(message, { description: result.message });
+          return;
+        }
+      }
+    });
   }
+
+  const isSubmitting = state.status === "submitting" || isPending;
 
   const feedbackMessage =
     state.status === "success" || state.status === "error"
       ? state.message
-      : "No spam. Launch updates only.";
+      : DEFAULT_HINT;
 
   return (
     <section
@@ -79,17 +115,18 @@ export function WaitlistCTA() {
               onChange={(event) => setEmail(event.target.value)}
               aria-describedby="waitlist-feedback"
               aria-invalid={state.status === "error"}
-              disabled={state.status === "submitting"}
+              disabled={isSubmitting}
             />
           </div>
-          <Button
-            type="submit"
-            size="lg"
-            disabled={state.status === "submitting"}
-          >
-            {state.status === "submitting"
-              ? "Submitting..."
-              : "Join the waitlist"}
+          <Button type="submit" size="lg" disabled={isSubmitting}>
+            {isSubmitting ? (
+              <>
+                <Loader2Icon className="size-4 animate-spin" aria-hidden />
+                Submitting...
+              </>
+            ) : (
+              "Join the waitlist"
+            )}
           </Button>
           <p
             id="waitlist-feedback"
