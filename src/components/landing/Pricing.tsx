@@ -98,9 +98,7 @@ export function Pricing() {
               }
             >
               <CardHeader>
-                <CardTitle>
-                  <h3>{tier.name}</h3>
-                </CardTitle>
+                <CardTitle>{tier.name}</CardTitle>
                 <CardDescription>{tier.description}</CardDescription>
                 <div className="mt-2 flex items-baseline gap-1">
                   <span className="font-heading text-3xl font-semibold text-foreground">
@@ -140,9 +138,7 @@ export function Pricing() {
         </div>
         <Card className="mt-2 bg-muted/30">
           <CardHeader>
-            <CardTitle>
-              <h3>DIY kit card title goes here</h3>
-            </CardTitle>
+            <CardTitle>DIY kit card title goes here</CardTitle>
             <CardDescription>
               Short description of the self-serve do-it-yourself option goes
               here.
