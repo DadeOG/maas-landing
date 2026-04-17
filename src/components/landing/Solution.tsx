@@ -57,7 +57,7 @@ export function Solution() {
                 <CardDescription>{feature.body}</CardDescription>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
-                Built for portability, compatibility, and long-term continuity.
+                Plain markdown your tools will still read next year.
               </CardContent>
             </Card>
           ))}

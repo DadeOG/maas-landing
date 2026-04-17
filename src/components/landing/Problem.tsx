@@ -10,7 +10,7 @@ export function Problem() {
     },
     {
       title: "The root cause is memory",
-      body: "That is not a model problem. That is a memory problem.",
+      body: "The fix here is memory.",
     },
   ];
 
@@ -34,8 +34,8 @@ export function Problem() {
           <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
             Every new chat is a blank slate. You rewrite the same context,
             correct the same tone, relist the same tools. The work piles up
-            quietly and costs you real hours every month. That is not a model
-            problem. That is a memory problem.
+            quietly and costs you real hours every month. The fix here is
+            memory.
           </p>
         </div>
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
