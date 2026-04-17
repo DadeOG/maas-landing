@@ -2,11 +2,11 @@ export function Problem() {
   const items: ReadonlyArray<{ title: string; body: string }> = [
     {
       title: "Blank slate in every chat",
-      body: "Every new chat is a blank slate.",
+      body: "Open a new chat and your AI knows none of your context. Every session starts from zero.",
     },
     {
       title: "Context repetition drains time",
-      body: "You rewrite the same context, correct the same tone, relist the same tools.",
+      body: "A few minutes per chat turns into hours across your week.",
     },
     {
       title: "The root cause is memory",
