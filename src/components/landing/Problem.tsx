@@ -1,16 +1,16 @@
 export function Problem() {
   const items: ReadonlyArray<{ title: string; body: string }> = [
     {
-      title: "Problem one goes here",
-      body: "Placeholder description of the first pain point the product addresses.",
+      title: "Blank slate in every chat",
+      body: "Every new chat is a blank slate.",
     },
     {
-      title: "Problem two goes here",
-      body: "Placeholder description of the second pain point the product addresses.",
+      title: "Context repetition drains time",
+      body: "You rewrite the same context, correct the same tone, relist the same tools.",
     },
     {
-      title: "Problem three goes here",
-      body: "Placeholder description of the third pain point the product addresses.",
+      title: "The root cause is memory",
+      body: "That is not a model problem. That is a memory problem.",
     },
   ];
 
@@ -23,16 +23,19 @@ export function Problem() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-16 sm:py-20">
         <div className="flex flex-col gap-3">
           <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase sm:text-sm">
-            Section label goes here
+            The problem
           </p>
           <h2
             id="problem-heading"
             className="font-heading text-2xl leading-tight font-semibold tracking-tight sm:text-3xl md:text-4xl"
           >
-            Problem section heading goes here
+            Your AI forgets you every time.
           </h2>
           <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-            Supporting paragraph describing the problem space goes here.
+            Every new chat is a blank slate. You rewrite the same context,
+            correct the same tone, relist the same tools. The work piles up
+            quietly and costs you real hours every month. That is not a model
+            problem. That is a memory problem.
           </p>
         </div>
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">

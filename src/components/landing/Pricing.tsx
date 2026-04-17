@@ -18,46 +18,48 @@ type Tier = {
   highlighted?: boolean;
 };
 
+// TODO: During beta, consider swapping visible prices for a "Join waitlist" gated display. Revisit when beta opens.
 const tiers: ReadonlyArray<Tier> = [
   {
-    name: "Tier one name goes here",
-    price: "$0",
-    cadence: "per month",
-    description: "Short description of tier one goes here.",
+    name: "Foundation",
+    price: "$199",
+    cadence: "/month",
+    description: "Solo operators getting started with AI memory",
     features: [
-      "Feature one goes here",
-      "Feature two goes here",
-      "Feature three goes here",
+      "Private memory repo",
+      "Discovery call",
+      "Initial build",
+      "Monthly refresh",
+      "Email support",
     ],
-    ctaLabel: "Call to action goes here",
+    ctaLabel: "Join the waitlist",
   },
   {
-    name: "Tier two name goes here",
-    price: "$00",
-    cadence: "per month",
-    description: "Short description of tier two goes here.",
+    name: "Active Memory",
+    price: "$399",
+    cadence: "/month",
+    description: "Working pros running 2 to 5 concurrent projects",
     features: [
-      "Feature one goes here",
-      "Feature two goes here",
-      "Feature three goes here",
-      "Feature four goes here",
+      "Everything in Foundation",
+      "Weekly refresh",
+      "Session-closer setup",
+      "Priority support",
     ],
-    ctaLabel: "Call to action goes here",
+    ctaLabel: "Join the waitlist",
     highlighted: true,
   },
   {
-    name: "Tier three name goes here",
-    price: "$000",
-    cadence: "per month",
-    description: "Short description of tier three goes here.",
+    name: "Full Intelligence",
+    price: "$799",
+    cadence: "/month",
+    description: "Small teams and studios with complex context",
     features: [
-      "Feature one goes here",
-      "Feature two goes here",
-      "Feature three goes here",
-      "Feature four goes here",
-      "Feature five goes here",
+      "Everything in Active Memory",
+      "Continuous refresh",
+      "Multi-project architecture",
+      "Quarterly strategy review",
     ],
-    ctaLabel: "Call to action goes here",
+    ctaLabel: "Join the waitlist",
   },
 ];
 
@@ -71,16 +73,17 @@ export function Pricing() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-16 sm:py-20">
         <div className="flex flex-col gap-3">
           <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase sm:text-sm">
-            Section label goes here
+            Pricing
           </p>
           <h2
             id="pricing-heading"
             className="font-heading text-2xl leading-tight font-semibold tracking-tight sm:text-3xl md:text-4xl"
           >
-            Pricing section heading goes here
+            Three tiers. One DIY option.
           </h2>
           <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-            Supporting paragraph about pricing goes here.
+            Built for solo operators and small businesses that want the system
+            without building it.
           </p>
         </div>
         <div
@@ -138,19 +141,52 @@ export function Pricing() {
         </div>
         <Card className="mt-2 bg-muted/30">
           <CardHeader>
-            <CardTitle>DIY kit card title goes here</CardTitle>
+            <CardTitle>DIY Kit</CardTitle>
             <CardDescription>
-              Short description of the self-serve do-it-yourself option goes
-              here.
+              Technical operators who want the template and run it themselves
             </CardDescription>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            Additional details about the DIY option go here, including what is
-            included and who it is intended for.
+            <div className="mb-3 flex items-baseline gap-1">
+              <span className="font-heading text-3xl font-semibold text-foreground">
+                $97
+              </span>
+              <span className="text-sm text-muted-foreground">one-time</span>
+            </div>
+            <ul className="flex flex-col gap-2 text-sm">
+              <li className="flex items-start gap-2 text-muted-foreground">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 inline-block size-1.5 shrink-0 rounded-full bg-primary"
+                />
+                <span>Template repo</span>
+              </li>
+              <li className="flex items-start gap-2 text-muted-foreground">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 inline-block size-1.5 shrink-0 rounded-full bg-primary"
+                />
+                <span>Onboarding guide</span>
+              </li>
+              <li className="flex items-start gap-2 text-muted-foreground">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 inline-block size-1.5 shrink-0 rounded-full bg-primary"
+                />
+                <span>Session-closer script</span>
+              </li>
+              <li className="flex items-start gap-2 text-muted-foreground">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 inline-block size-1.5 shrink-0 rounded-full bg-primary"
+                />
+                <span>Decision log format</span>
+              </li>
+            </ul>
           </CardContent>
           <CardFooter>
             <Button variant="outline">
-              <a href="#waitlist">DIY call to action goes here</a>
+              <a href="#waitlist">Join the waitlist</a>
             </Button>
           </CardFooter>
         </Card>

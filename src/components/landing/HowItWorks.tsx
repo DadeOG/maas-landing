@@ -1,16 +1,20 @@
 export function HowItWorks() {
   const steps: ReadonlyArray<{ title: string; body: string }> = [
     {
-      title: "Step one goes here",
-      body: "Placeholder description of the first step in the workflow.",
+      title: "Discovery",
+      body: "A 30-minute call to map what your AI needs to know. Business, voice, tools, current projects.",
     },
     {
-      title: "Step two goes here",
-      body: "Placeholder description of the second step in the workflow.",
+      title: "Build",
+      body: "We create your private memory repo and populate it from the discovery call plus any docs you hand us.",
     },
     {
-      title: "Step three goes here",
-      body: "Placeholder description of the third step in the workflow.",
+      title: "Connect",
+      body: "We help you wire it to the tools you already use. If your AI reads text, it reads your memory.",
+    },
+    {
+      title: "Maintain",
+      body: "A session-closer script captures new decisions at the end of each work session. We review and refresh on your tier cadence.",
     },
   ];
 
@@ -23,19 +27,20 @@ export function HowItWorks() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-16 sm:py-20">
         <div className="flex flex-col gap-3">
           <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase sm:text-sm">
-            Section label goes here
+            How it works
           </p>
           <h2
             id="how-it-works-heading"
             className="font-heading text-2xl leading-tight font-semibold tracking-tight sm:text-3xl md:text-4xl"
           >
-            How it works heading goes here
+            Four steps. Then you stop repeating yourself.
           </h2>
           <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-            Supporting paragraph explaining the flow at a high level goes here.
+            From discovery to maintenance, we set up the memory system so your
+            tools stop resetting context every session.
           </p>
         </div>
-        <ol className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <ol className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {steps.map((step, idx) => (
             <li
               key={step.title}

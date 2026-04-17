@@ -30,7 +30,7 @@ export function WaitlistCTA() {
     window.setTimeout(() => {
       setState({
         status: "success",
-        message: "Confirmation message goes here.",
+        message: "You are on the waitlist.",
       });
       setEmail("");
     }, 400);
@@ -39,7 +39,7 @@ export function WaitlistCTA() {
   const feedbackMessage =
     state.status === "success" || state.status === "error"
       ? state.message
-      : "";
+      : "No spam. Launch updates only.";
 
   return (
     <section
@@ -49,16 +49,17 @@ export function WaitlistCTA() {
     >
       <div className="mx-auto flex w-full max-w-3xl flex-col items-start gap-6 px-4 py-16 sm:py-20 md:items-center md:text-center">
         <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase sm:text-sm">
-          Section label goes here
+          Waitlist
         </p>
         <h2
           id="waitlist-heading"
           className="font-heading text-2xl leading-tight font-semibold tracking-tight sm:text-3xl md:text-4xl"
         >
-          Waitlist heading goes here
+          Get early access.
         </h2>
         <p className="max-w-xl text-sm text-muted-foreground sm:text-base">
-          Supporting paragraph describing what users get by joining goes here.
+          Beta opens in May. Limited seats, discounted pricing for the first
+          cohort, direct line to the founder during onboarding.
         </p>
         <form
           onSubmit={handleSubmit}
@@ -66,14 +67,14 @@ export function WaitlistCTA() {
           className="flex w-full max-w-md flex-col gap-3 text-left"
         >
           <div className="flex flex-col gap-2">
-            <Label htmlFor="waitlist-email">Email address</Label>
+            <Label htmlFor="waitlist-email">Email</Label>
             <Input
               id="waitlist-email"
               name="email"
               type="email"
               autoComplete="email"
               required
-              placeholder="you@example.com"
+              placeholder="you@yourbusiness.com"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               aria-describedby="waitlist-feedback"
@@ -88,7 +89,7 @@ export function WaitlistCTA() {
           >
             {state.status === "submitting"
               ? "Submitting..."
-              : "Call to action goes here"}
+              : "Join the waitlist"}
           </Button>
           <p
             id="waitlist-feedback"
