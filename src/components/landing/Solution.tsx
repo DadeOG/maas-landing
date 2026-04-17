@@ -9,16 +9,20 @@ import {
 export function Solution() {
   const features: ReadonlyArray<{ title: string; body: string }> = [
     {
-      title: "Portable by design",
-      body: "Plain markdown files in a private GitHub repo. No proprietary format. If you leave, the memory leaves with you.",
+      title: "Private repo, yours forever",
+      body: "Your memory lives in a private GitHub repo under your account. Cancel anytime and keep the whole thing.",
     },
     {
-      title: "Works with your stack",
-      body: "Cursor, Claude, ChatGPT, Notion AI, anything that reads text. No plugins to maintain.",
+      title: "Portable across every AI",
+      body: "Plain markdown any model can read. Works with Claude, ChatGPT, Cursor, Perplexity, whatever comes next.",
     },
     {
-      title: "Managed, not DIY",
-      body: "We handle onboarding, updates, and the session-closer script that keeps your memory fresh. You keep working.",
+      title: "Updated without you lifting a finger",
+      body: "We maintain the repo on a regular cadence. Session logs capture decisions. You review, we write.",
+    },
+    {
+      title: "No context preambles, ever",
+      body: "Your AI already knows your business, your voice, your stack. Stop explaining yourself in every chat.",
     },
   ];
 
@@ -37,13 +41,12 @@ export function Solution() {
             id="solution-heading"
             className="font-heading text-2xl leading-tight font-semibold tracking-tight sm:text-3xl md:text-4xl"
           >
-            One memory. Every tool.
+            A memory layer your AI actually uses.
           </h2>
           <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-            MaaS gives you a private memory repo that any AI can read. Your
-            identity, your business, your voice, your active projects, your
-            decisions. We build it with you, we keep it current, and you own
-            it.
+            You hand us your context once. We build a private repo of markdown
+            files that any AI agent can read. Your tools pick it up
+            automatically. No plugins, no vendor lock-in, no API tax.
           </p>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
